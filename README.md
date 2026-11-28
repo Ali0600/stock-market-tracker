@@ -279,33 +279,6 @@ def range_pct(daily, intraday):
   listings (e.g. `.TO` tickers) aren't currency-converted
 - Single-user by design: the cache is in-process and the DB is a local file
 
-## Experience Gained
-
-- Built a full-stack market dashboard — a FastAPI API (18 endpoints) and a
-  dependency-free vanilla-JS single-page UI over SQLite — tracking 37 stocks across
-  11 sectors, with validated CRUD and graceful degradation for delisted tickers and
-  partial history
-- Engineered a cached batch data layer over Yahoo Finance that serves all 37 tickers
-  in one request per window, with per-slot locks so a slow fetch never stalls other
-  reads, stale-cache fallback during outages, and live 1-minute bars folded into
-  daily windows
-- Built a pluggable metrics registry: each of the 65 analytics columns is a single
-  decorated Python function that appears in the UI's column picker with no frontend
-  change
-- Designed a user-defined alert engine over 124 computed statistics, including
-  calendar and sequence patterns that flag a difference only past a
-  multiple-comparison-corrected band (|z| ≥ 2.6) — after measuring that most weekday
-  "effects" in the portfolio were chance (6–10 of 185 cells vs ~8 expected)
-- Built a historical rule backtester with 7 honesty invariants (no look-ahead,
-  range-checked fills, gaps filled at the open, stop assumed before target, …) pinned
-  by hand-computed fixtures
-- Built a file-based, LLM-maintained knowledge base (Karpathy LLM-wiki pattern) over
-  an Obsidian vault — 64 stock notes, 12 sector notes and 21 fact-checked articles
-  with per-source price-impact tracking — read by the app without RAG
-- Established a 265-test behavior suite (232 pytest + 33 node) running in GitHub
-  Actions on every push and pull request, with each invariant proven to fail against
-  deliberately broken code before it is trusted as a gate
-
 ## License
 
 [MIT](LICENSE) — © 2026 Ali Hassan.
